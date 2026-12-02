@@ -410,6 +410,8 @@ class OZController(HardwareMotionBase):
                 self.current_attenuation = None
                 self.current_position = None
                 resp = self._read_reply()
+                if resp is None:
+                    return self.homed
                 if resp.type == ResponseType.DIFF:
                     self.homed = True
                     self.report_debug(f"{resp.value}")
@@ -460,6 +462,8 @@ class OZController(HardwareMotionBase):
         # Send move to controller
         if self._send_command("A", atten):
             resp = self._read_reply()
+            if resp is None:
+                return False
             if resp.type == ResponseType.POS:
                 time.sleep(0.5)
                 cur_atten = self.get_attenuation()
@@ -487,6 +491,8 @@ class OZController(HardwareMotionBase):
         # Send move to controller
         if self._send_command("S", pos):
             resp = self._read_reply()
+            if resp is None:
+                return False
             if resp.type == ResponseType.POS:
                 time.sleep(0.5)
                 cur_pos = resp.value
@@ -518,6 +524,8 @@ class OZController(HardwareMotionBase):
 
         if self._send_command(direc):
             resp = self._read_reply()
+            if resp is None:
+                return None
             if resp.type == ResponseType.POS:
                 self.report_debug(f"{resp.value}")
                 cur_pos = resp.value
@@ -541,6 +549,8 @@ class OZController(HardwareMotionBase):
 
         if self._send_command("S?"):
             resp = self._read_reply()
+            if resp is None:
+                return None
             if resp.type == ResponseType.POS:
                 self.report_debug(f"{resp.value}")
                 return resp.value
@@ -557,6 +567,8 @@ class OZController(HardwareMotionBase):
 
         if self._send_command("A?"):
             resp = self._read_reply()
+            if resp is None:
+                return None
             if resp.type == ResponseType.ATTEN:
                 self.report_debug(f"{resp.value}")
                 return resp.value
@@ -574,6 +586,8 @@ class OZController(HardwareMotionBase):
         if self._send_command("RST"):
             time.sleep(2.)
             resp = self._read_reply()
+            if resp is None:
+                return None
             if resp.type == ResponseType.STRING:
                 self.report_debug(f"{resp.value}")
                 return resp.value
@@ -591,6 +605,8 @@ class OZController(HardwareMotionBase):
 
         if self._send_command("CD"):
             resp = self._read_reply()
+            if resp is None:
+                return None
             if resp.type == ResponseType.STRING:
                 self.report_debug(f"{resp.value}")
                 self.configuration = resp.value

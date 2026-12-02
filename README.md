@@ -31,8 +31,8 @@ controller.connect(host='192.168.29.153', port=10003)
 
 controller.set_attenuation(36.5)
 print(controller.get_attenuation())
-controller.set_position(5750)
-print(controller.get_position())
+controller.set_pos(5750)
+print(controller.get_pos())
 
 # For a comprehensive list of classes and methods, use the help function
 help(dd100mc)
