@@ -1,5 +1,7 @@
 # ozoptics_software
 
+[![TeamCity](https://img.shields.io/github/checks-status/COO-Utilities/ozoptics/main?label=TeamCity)](http://plum.caltech.edu:8112/buildConfiguration/CooUtilities_ozoptics) [![version](https://img.shields.io/github/v/tag/COO-Utilities/ozoptics?sort=semver&label=version)](https://github.com/COO-Utilities/ozoptics/tags) ![python](https://img.shields.io/badge/python-%E2%89%A53.10-blue) <!-- teamcity-status -->
+
 Low-level python modules for operating OZ Optics attenuators
 
 ## Currently Supported Models
